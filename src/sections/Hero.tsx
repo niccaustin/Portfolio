@@ -1,4 +1,4 @@
-import { Button } from "@/components/Button";
+import { Button } from "../components/Button";
 import { 
   ArrowRight, 
   Download,
@@ -44,7 +44,7 @@ export const Hero = () => {
 
           {/* Green Dots */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            {[...Array(30)].map((_, i) => (
+            {[...Array(30)].map((_, __) => (
               <div 
                 className="absolute w-1.5 h-1.5 rounded-full opacity-60"    
                 style={{
@@ -90,7 +90,7 @@ export const Hero = () => {
                   </div>
 
                   {/* CTA */}
-                  <div className="flex fflex-wrap gap-4 animmate-fade-in animation-delay-300">
+                  <div className="flex flex-wrap gap-4 animmate-fade-in animation-delay-300">
                     <a href="#contact">  
                       <Button size="lg">
                         Contact Me <ArrowRight className="w-5 h-5" />

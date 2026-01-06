@@ -6,8 +6,8 @@ import {
   CheckCircle,
   AlertCircle,
 } from "lucide-react";
-import { Button } from "@/components/Button";
-import { useState } from "react";
+import { Button } from "../components/Button";
+import { useState, type FormEvent } from "react";
 
 const contactInfo = [
   {
@@ -26,7 +26,6 @@ const contactInfo = [
     icon: MapPin,
     label: "Location",
     value: "Jakarta, Indondesia",
-    href: "#",
   },
 ];
 
@@ -37,12 +36,15 @@ export const Contact = () => {
     message: "",
   });
 
-  const [submitStatus, setSubmitStatus] = useState({
-    type: null, // 'success' or 'error'
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: 'success' | 'error' | null;
+    message: string;
+  }>({
+    type: null,
     message: "",
   });
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     
     setSubmitStatus({ type: null, message: "" });
@@ -114,12 +116,13 @@ export const Contact = () => {
               <div>
                 <label
                   htmlFor="email"
-                  type="email"
                   className="block text-sm font-medium mb-2"
                 >
                   Email
                 </label>
                 <input
+                  id="email"
+                  type="email"
                   required
                   placeholder="your@email.com"
                   value={formData.email}
@@ -138,6 +141,7 @@ export const Contact = () => {
                   Message
                 </label>
                 <textarea
+                  id="message"
                   rows={5}
                   required
                   value={formData.message}
@@ -151,13 +155,10 @@ export const Contact = () => {
 
               <Button
                 className="w-full"
-                type="submit"
                 size="lg"  
               >
-                <span className="flex items-center gap-2">
-                  Send Message
-                  <Send className="w-5 h-5" />
-                </span>
+                Send Message
+                <Send className="w-5 h-5" />
               </Button>
 
               {submitStatus.type && (
