@@ -18,7 +18,7 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Location",
-    value: "Tangerang, Indondesia",
+    value: "Tangerang, Indonesia",
   },
 ];
 
