@@ -1,12 +1,21 @@
 import { Github, Linkedin } from "lucide-react";
 
 const socialLinks = [
-  { icon: Github, href: "#", label: "GitHub" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
+  { 
+    icon: Github, 
+    href: "https://github.com/niccaustin", 
+    label: "GitHub" 
+  },
+  { 
+    icon: Linkedin, 
+    href: "https://www.linkedin.com/in/nico-austin-93909815b/", 
+    label: "LinkedIn" 
+  },
 ];
 
 const footerLinks = [
   { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
@@ -19,8 +28,8 @@ export const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo & Copyright */}
           <div className="text-center md:text-left">
-            <a href="#" className="text-xl font-bold tracking-tight">
-              NA<span className="text-primary">.</span>
+            <a href="#" className="text-xl font-bold tracking-tight hover:text-primary transition-colors">
+              NA<span className="text-primary"></span>
             </a>
           </div>
 
@@ -43,8 +52,10 @@ export const Footer = () => {
               <a
                 key={social.label}
                 href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={social.label}
-                className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
+                className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
               >
                 <social.icon className="w-5 h-5" />
               </a>
