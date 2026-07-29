@@ -1,12 +1,33 @@
 import { Button } from "../components/Button";
 import { 
   ArrowRight, 
+  Download,
   ChevronDown, 
   Github, 
   Linkedin 
 } from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
 
+const skills = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "GraphQL",
+  "PostgreSQL",
+  "MongoDB",
+  "Redis",
+  "Docker",
+  "AWS",
+  "Vercel",
+  "Tailwind CSS",
+  "Prisma",
+  "Jest",
+  "Cypress",
+  "Figma",
+  "Git",
+  "GitHub Actions",
+];
 
 export const Hero = () => {
     return (
@@ -46,7 +67,7 @@ export const Hero = () => {
                   <div className="animate-fade-in">
                     <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
                       <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                        Full-stack Web Developer
+                        Full-Stack Web Developer
                     </span>  
                   </div>
 
@@ -62,10 +83,9 @@ export const Hero = () => {
                       </span>
                     </h1>
                     <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
-                      Hi, I am Nico Austin - a Biomedicine graduate turned Full-stack Developer. 
-                      I leverage a strong scientific background to solve complex coding problems, 
-                      debug efficiently, and build scalable web applications using React and Node.js. 
-
+                      Hi, I am Nico Austin - a full-stack web developer specializing in
+                      React, Next.js, and TypeScript. I create scalable, performant web
+                      applications that users love.   
                     </p>
                   </div>
 
@@ -76,10 +96,10 @@ export const Hero = () => {
                         Contact Me <ArrowRight className="w-5 h-5" />
                       </Button>
                     </a>
-                    <a href="#projects">  
+                    <a href="#">  
                       <AnimatedBorderButton>
-                        My Projects
-                        <ChevronDown className="w-5 h-5" />
+                        <Download className="w-5 h-5" />
+                        Download CV
                     </AnimatedBorderButton>
                     </a>
                   </div>
@@ -88,24 +108,12 @@ export const Hero = () => {
                   <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
                     <span className="text-sm text-muted-foreground">Follow me:</span>
                     {[
-                      { 
-                        icon: Github, 
-                        href: "https://github.com/niccaustin",
-                        target: "_blank",
-                        rel: "noopener noreferrer" 
-                      },
-                      { 
-                        icon: Linkedin, 
-                        href: "https://www.linkedin.com/in/nico-austin-93909815b/",
-                        target: "_blank",
-                        rel: "noopener noreferrer" 
-                      },
+                      { icon: Github, href: "#" },
+                      { icon: Linkedin, href: "#" },
                     ].map((social, idx) => (
                       <a 
                         key={idx} 
                         href={social.href}
-                        target={social.target}
-                        rel={social.rel}
                         className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
                       >
                         {<social.icon className="w-5 h-5"/>}
@@ -137,9 +145,31 @@ export const Hero = () => {
                       <span className="text-sm font-medium">Available for work</span>
                     </div>
                   </div>
+                  {/* Stats Badge */}
+                  <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
+                    <div className="text-2xl font-bold">5+</div>
+                    <div className="text-xs">Years Exp.</div>
+                  </div>
                     </div>
                   </div>    
                 </div>
+            </div>
+            {/* Skills Section */}
+            <div className="mt-20 animate-fade-in animation-delay-600">
+              <p className="text-sm text-muted-foreground mb-6 text-center">
+                Technologies I work with
+              </p>
+              <div className="relative overflow-hidden">
+                <div className="flex animate-marquee">
+                  {[...skills, ...skills].map((skill, idx) => (
+                    <div key={idx} className="flex-shrink-0 px-8 py-4">
+                      <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
+                        {skill}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
           <div
