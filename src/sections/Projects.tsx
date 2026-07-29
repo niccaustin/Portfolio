@@ -3,33 +3,40 @@ import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
 
 const projects = [
   {
-    title: "NA Coffee & Roastery",
+    title: "Fintech Dashboard",
     description:
-      "A company profile website for NA Coffee & Roastery.",
+      "A comprehensive financial analytics platform with real-time data visualization, portfolio management, and AI-powered insights.",
     image: "/projects/project1.png",
-    tags: ["React.js", "Typescript", "Tailwind CSS", "Vercel"],
-    link: "https://na-coffee-roastery.vercel.app/",
-    github: "https://github.com/niccaustin/Company-Website-Code-Challenge-2-",
+    tags: ["React", "Typescript", "NodeJS"],
+    link: "#",
+    github: "#",
   },
   {
-    title: "EventHype",
+    title: "E-Commerce Platform",
     description:
-      "A dual-sided event ticketing platform with specialized dashboards that enable organizers to manage event lifecycles and attendees to seamlessly discover, register, and track transactions.",
+      "A full-featured e-commerce solution with inventory management, payment processing, and analytics dashboard.",
     image: "/projects/project2.png",
-    tags: ["React.js", "Express.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Vercel"],
-    link: "https://eventhype.vercel.app/",
-    githubFrontend: "https://github.com/wisnu-10/frontend-miniproject",
-    githubBackend: "https://github.com/wisnu-10/backend-miniproject",
+    tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind"],
+    link: "#",
+    github: "#",
   },
   {
-    title: "MagerBeliGrocery",
+    title: "AI Writing Assistant",
     description:
-      "A location-aware online grocery platform that always displays products from the nearest store branch to the user.",
+      "An intelligent writing tool powered by GPT-4, helping users create better content faster.",
     image: "/projects/project3.png",
-    tags: ["Next.js", "Express.js", "TypeScript", "PostgreSQL", "Prisma", "Midtrans", "Vercel"],
-    link: "https://mbg-plum.vercel.app/",
-    githubFrontend: "https://github.com/Boreneoux/mbg-fe",
-    githubBackend: "https://github.com/Boreneoux/MBG-BE",
+    tags: ["React", "OpenAI", "Python", "FastAPI"],
+    link: "#",
+    github: "#",
+  },
+  {
+    title: "Project Management Tool",
+    description:
+      "A collaborative workspace for teams with real-time updates, task tracking, and integrations.",
+    image: "/projects/project4.png",
+    tags: ["Next.js", "Socket.io", "MongoDB", "Redis"],
+    link: "#",
+    github: "#",
   },
 ];
 
@@ -59,11 +66,11 @@ export const Projects = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="flex flex-wrap justify-center gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, idx) => (
             <div
               key={idx}
-              className="group glass rounded-2xl overflow-hidden animate-fade-in w-full md:w-[calc(50%-1rem)] lg:max-w-[560px]"
+              className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1"
               style={{ animationDelay: `${(idx + 1) * 100}ms` }}
             >
               {/* Image */}
@@ -79,51 +86,19 @@ export const Projects = () => {
                  to-transparent opacity-60"
                 />
                 {/* Overlay Links */}
-                <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  {project.link && project.link !== "#" && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                      title="Live Demo"
-                    >
-                      <ArrowUpRight className="w-5 h-5" />
-                    </a>
-                  )}
-                  {project.github && project.github !== "#" && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                      title="Source Code"
-                    >
-                      <Github className="w-5 h-5" />
-                    </a>
-                  )}
-                  {project.githubFrontend && project.githubFrontend !== "#" && (
-                    <a
-                      href={project.githubFrontend}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2.5 rounded-full glass text-xs font-semibold hover:bg-primary hover:text-primary-foreground transition-all flex items-center gap-1.5"
-                      title="Frontend Repository"
-                    >
-                      <Github className="w-4 h-4" /> FE
-                    </a>
-                  )}
-                  {project.githubBackend && project.githubBackend !== "#" && (
-                    <a
-                      href={project.githubBackend}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2.5 rounded-full glass text-xs font-semibold hover:bg-primary hover:text-primary-foreground transition-all flex items-center gap-1.5"
-                      title="Backend Repository"
-                    >
-                      <Github className="w-4 h-4" /> BE
-                    </a>
-                  )}
+                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <a
+                    href={project.link}
+                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
+                  >
+                    <ArrowUpRight className="w-5 h-5" />
+                  </a>
+                  <a
+                    href={project.github}
+                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
+                  >
+                    <Github className="w-5 h-5" />
+                  </a>
                 </div>
               </div>
 
@@ -160,17 +135,10 @@ export const Projects = () => {
 
         {/* View All CTA */}
         <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <a
-            href="https://github.com/niccaustin"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block"
-          >
-            <AnimatedBorderButton>
-              View All Projects
-              <ArrowUpRight className="w-5 h-5" />
-            </AnimatedBorderButton>
-          </a>
+          <AnimatedBorderButton>
+            View All Projects
+            <ArrowUpRight className="w-5 h-5" />
+          </AnimatedBorderButton>
         </div>
       </div>
     </section>
