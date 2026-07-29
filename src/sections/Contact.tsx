@@ -25,7 +25,7 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Location",
-    value: "Jakarta, Indondesia",
+    value: "Tangerang, Indonesia",
   },
 ];
 
