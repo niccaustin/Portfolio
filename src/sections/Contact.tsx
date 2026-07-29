@@ -1,6 +1,5 @@
 import {
   Mail,
-  Phone,
   MapPin,
   Send,
   CheckCircle,
@@ -13,19 +12,13 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "nicoaustin@gmail.com",
-    href: "mailto:nicoaustin@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+62 813 0122 3628",
-    href: "tel:+6281301223628",
+    value: "nicoaustin98@gmail.com",
+    href: "mailto:nicoaustin98@gmail.com",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Jakarta, Indondesia",
+    value: "Tangerang, Indonesia",
   },
 ];
 
@@ -36,6 +29,7 @@ export const Contact = () => {
     message: "",
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: 'success' | 'error' | null;
     message: string;
@@ -57,12 +51,45 @@ export const Contact = () => {
       return;
     }
 
-    setSubmitStatus({
-      type: "success",
-      message: "Message sent successfully! I'll get back to you soon.",
-    });
-    
-    setFormData({ name: "", email: "", message: "" });
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "87869a44-aec1-4e64-a325-1093529a1df5",
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitStatus({
+          type: "success",
+          message: "Message sent successfully! I'll get back to you soon.",
+        });
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setSubmitStatus({
+          type: "error",
+          message: result.message || "Something went wrong. Please try again.",
+        });
+      }
+    } catch (error) {
+      setSubmitStatus({
+        type: "error",
+        message: "Failed to send message. Please check your network connection.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -156,8 +183,9 @@ export const Contact = () => {
               <Button
                 className="w-full"
                 size="lg"  
+                disabled={isSubmitting}
               >
-                Send Message
+                {isSubmitting ? "Sending..." : "Send Message"}
                 <Send className="w-5 h-5" />
               </Button>
 
@@ -215,9 +243,7 @@ export const Contact = () => {
                 <span className="font-medium">Currently Available</span>
               </div>
               <p className="text-muted-foreground text-sm">
-                I'm currently open to new opportunities and exciting projects.
-                Whether you need a full-time engineer or a freelance consultant,
-                let's talk!
+                I'm currently open to new opportunities as full-stack developer and exciting projects.
               </p>
             </div>
           </div>
